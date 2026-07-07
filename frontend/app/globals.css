@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-mist-50 text-ink-900 dark:bg-ink-950 dark:text-mist-100;
+}
+
+::selection {
+  @apply bg-ember-100 text-ember-700;
+}
+
+/* Sticky table header helper */
+.sticky-thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Custom slim scrollbar for table containers */
+.thin-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  @apply bg-ink-700/20 dark:bg-mist-100/20 rounded-full;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
